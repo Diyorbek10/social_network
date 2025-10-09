@@ -1,6 +1,7 @@
 from rest_framework import serializers
-from apps.posts.models import Post, Comment
+
 from apps.accounts.models import User
+from apps.posts.models import Comment, Post
 
 
 class CommentSerializer(serializers.ModelSerializer):
@@ -35,14 +36,10 @@ class PostSerializer(serializers.ModelSerializer):
         content = data.get("content", "")
 
         if not (5 < len(title) < 1000):
-            raise serializers.ValidationError(
-                {"title": "Title must be between 5 and 1000 characters."}
-            )
+            raise serializers.ValidationError({"title": "Title must be between 5 and 1000 characters."})
 
         if len(content) > 10_000:
-            raise serializers.ValidationError(
-                {"content": "Content must not exceed 10,000 characters."}
-            )
+            raise serializers.ValidationError({"content": "Content must not exceed 10,000 characters."})
 
         return data
 

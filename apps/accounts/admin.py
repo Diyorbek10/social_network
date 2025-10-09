@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User, EmailVerificationCode
+
+from .models import EmailVerificationCode, User
 
 
 @admin.register(User)
@@ -14,15 +15,28 @@ class UserAdmin(BaseUserAdmin):
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         ("Personal Information", {"fields": ("full_name",)}),
-        ("Status", {"fields": ("is_active", "is_staff", "is_verified", "is_superuser")}),
+        (
+            "Status",
+            {"fields": ("is_active", "is_staff", "is_verified", "is_superuser")},
+        ),
         ("Permissions", {"fields": ("groups", "user_permissions")}),
     )
 
     add_fieldsets = (
-        (None, {
-            "classes": ("wide",),
-            "fields": ("email", "full_name", "password1", "password2", "is_staff", "is_superuser"),
-        }),
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": (
+                    "email",
+                    "full_name",
+                    "password1",
+                    "password2",
+                    "is_staff",
+                    "is_superuser",
+                ),
+            },
+        ),
     )
 
 

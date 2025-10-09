@@ -1,5 +1,6 @@
 import pytest
 from rest_framework.test import APIClient
+
 from apps.accounts.models import EmailVerificationCode, User
 
 
@@ -54,9 +55,7 @@ class TestRegistrationFlow:
         assert response.status_code == 400
 
     def test_finalize_registration_success(self, api_client):
-        EmailVerificationCode.objects.create(
-            email="final@example.com", code="111111", is_verified=True
-        )
+        EmailVerificationCode.objects.create(email="final@example.com", code="111111", is_verified=True)
         response = api_client.post(
             "/api/v1/accounts/register/finalize/",
             {
@@ -73,9 +72,7 @@ class TestRegistrationFlow:
         assert User.objects.filter(email="final@example.com").exists()
 
     def test_finalize_registration_invalid_name(self, api_client):
-        EmailVerificationCode.objects.create(
-            email="short@example.com", code="111111", is_verified=True
-        )
+        EmailVerificationCode.objects.create(email="short@example.com", code="111111", is_verified=True)
         response = api_client.post(
             "/api/v1/accounts/register/finalize/",
             {

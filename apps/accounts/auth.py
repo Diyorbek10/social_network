@@ -2,9 +2,10 @@ from rest_framework import generics, permissions
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from apps.accounts.serializers import (
+    CustomTokenObtainPairSerializer,
     EmailSerializer,
+    FinalRegisterSerializer,
     VerifyCodeSerializer,
-    FinalRegisterSerializer, CustomTokenObtainPairSerializer
 )
 
 

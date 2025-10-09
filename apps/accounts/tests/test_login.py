@@ -12,13 +12,9 @@ def api_client():
 @pytest.fixture
 def create_user():
     def make_user(email="test@mail.com", password="12345"):
-        user = User.objects.create_user(
-            email=email,
-            password=password,
-            full_name="test user",
-            is_verified=True
-        )
+        user = User.objects.create_user(email=email, password=password, full_name="test user", is_verified=True)
         return user
+
     return make_user
 
 

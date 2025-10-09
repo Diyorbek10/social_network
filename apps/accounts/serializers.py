@@ -1,10 +1,10 @@
-from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
+from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.accounts.models import EmailVerificationCode, User
 from apps.accounts.utils import send_verification_email
-from rest_framework_simplejwt.tokens import RefreshToken
 
 
 class EmailSerializer(serializers.Serializer):
@@ -22,9 +22,9 @@ class EmailSerializer(serializers.Serializer):
 
         if obj:
             if not obj.is_expired():
-                raise serializers.ValidationError({
-                    "message": "A verification code has already been sent. Please wait before requesting a new one."
-                })
+                raise serializers.ValidationError(
+                    {"message": "A verification code has already been sent. Please wait before requesting a new one."}
+                )
             else:
                 obj.generate_code()
                 send_verification_email(email, obj.code)
@@ -34,6 +34,7 @@ class EmailSerializer(serializers.Serializer):
             obj.generate_code()
             send_verification_email(email, obj.code)
             return obj
+
 
 class VerifyCodeSerializer(serializers.Serializer):
     email = serializers.EmailField()
@@ -73,8 +74,8 @@ class FinalRegisterSerializer(serializers.ModelSerializer):
         max_length=1000,
         error_messages={
             "min_length": "Full name must be at least 5 characters long.",
-            "max_length": "Full name must be less than 1000 characters."
-        }
+            "max_length": "Full name must be less than 1000 characters.",
+        },
     )
 
     class Meta:
@@ -95,7 +96,7 @@ class FinalRegisterSerializer(serializers.ModelSerializer):
             email=validated_data["email"],
             full_name=validated_data["full_name"],
             password=validated_data["password"],
-            is_verified=True
+            is_verified=True,
         )
         EmailVerificationCode.objects.filter(email=user.email).delete()
 
@@ -110,9 +111,7 @@ class FinalRegisterSerializer(serializers.ModelSerializer):
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(
-        write_only=True, required=False, validators=[validate_password]
-    )
+    password = serializers.CharField(write_only=True, required=False, validators=[validate_password])
     password2 = serializers.CharField(write_only=True, required=False)
     full_name = serializers.CharField(
         required=False,

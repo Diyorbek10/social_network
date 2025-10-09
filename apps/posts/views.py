@@ -1,11 +1,12 @@
-from django.db.models import Prefetch, Count
+from django.db.models import Count, Prefetch
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import generics, permissions, status, filters
+from rest_framework import filters, generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .models import Post, Comment, Like
-from .serializers import PostSerializer, CommentSerializer, UserPostsSerializer
+
 from ..accounts.models import User
+from .models import Like, Post
+from .serializers import CommentSerializer, PostSerializer, UserPostsSerializer
 
 
 class PostListCreateView(generics.ListCreateAPIView):
@@ -38,6 +39,7 @@ class PostListCreateView(generics.ListCreateAPIView):
             queryset = queryset.filter(created_at__date__lte=to_date)
 
         return queryset
+
 
 class PostDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Post.objects.all().select_related("author").prefetch_related("comments", "likes")
@@ -87,8 +89,4 @@ class AllPostsView(generics.ListAPIView):
             queryset=Like.objects.only("user_id"),
         )
 
-        return (
-            User.objects.filter(posts__isnull=False)
-            .distinct()
-            .prefetch_related(like_prefetch, "posts")
-        )
+        return User.objects.filter(posts__isnull=False).distinct().prefetch_related(like_prefetch, "posts")
