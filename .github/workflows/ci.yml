@@ -42,6 +42,16 @@ jobs:
             echo "Waiting for PostgreSQL..."
             sleep 2
           done
+      - name: Run migrations
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_HOST: localhost
+        run: |
+          python manage.py migrate --noinput
+
       - name: Run pytest tests
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
