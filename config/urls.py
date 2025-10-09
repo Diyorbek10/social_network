@@ -6,8 +6,8 @@ from config.scheme import swagger_urlpatterns
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/v1/', include('apps.accounts.urls')),
-    path('api/v1/', include('apps.posts.urls')),
+    path('api/v1/accounts/', include('apps.accounts.urls')),
+    path('api/v1/posts/', include('apps.posts.urls')),
 ]
 urlpatterns += swagger_urlpatterns
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -16,14 +16,6 @@ class Post(models.Model):
     def __str__(self):
         return f"{self.title} by {self.author.email}"
 
-    @property
-    def likes_count(self):
-        return self.likes.count()
-
-    @property
-    def comments_count(self):
-        return self.comments.count()
-
 
 class Comment(models.Model):
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)

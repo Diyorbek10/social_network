@@ -17,11 +17,23 @@ class EmailSerializer(serializers.Serializer):
 
     def create(self, validated_data):
         email = validated_data["email"]
-        obj, created = EmailVerificationCode.objects.get_or_create(email=email)
-        obj.generate_code()
-        send_verification_email(email, obj.code)
-        return obj
 
+        obj = EmailVerificationCode.objects.filter(email=email).first()
+
+        if obj:
+            if not obj.is_expired():
+                raise serializers.ValidationError({
+                    "message": "A verification code has already been sent. Please wait before requesting a new one."
+                })
+            else:
+                obj.generate_code()
+                send_verification_email(email, obj.code)
+                return obj
+        else:
+            obj = EmailVerificationCode.objects.create(email=email)
+            obj.generate_code()
+            send_verification_email(email, obj.code)
+            return obj
 
 class VerifyCodeSerializer(serializers.Serializer):
     email = serializers.EmailField()
