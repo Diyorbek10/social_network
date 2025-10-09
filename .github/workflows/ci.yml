@@ -14,6 +14,7 @@ jobs:
       postgres:
         image: postgres:15
         env:
+          POSTGRES_HOST: postgres
           POSTGRES_DB: postgres
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -25,10 +26,13 @@ jobs:
           --health-retries 5
 
     env:
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
       DJANGO_SETTINGS_MODULE: config.settings
       PYTHONUNBUFFERED: 1
-
     steps:
       - name: Debug environment
         run: |
