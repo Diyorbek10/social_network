@@ -13,18 +13,17 @@ jobs:
     services:
       postgres:
         image: postgres:15
-        env:
-          POSTGRES_HOST: postgres
-          POSTGRES_DB: postgres
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        ports: ['5432:5432']
         options: >-
+          --name postgres
           --health-cmd "pg_isready -U postgres -d postgres"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
-
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
     env:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
@@ -53,14 +52,19 @@ jobs:
           pip install -r requirements.txt
           pip install black isort flake8 pytest pytest-django pre-commit
 
-      - name: Wait for Postgres to be ready
+      - name: Wait for Postgres
         run: |
-          for i in {1..10}; do
-            nc -z postgres 5432 && echo "Postgres is ready" && break
-            echo "Waiting for Postgres..."
-            sleep 3
-          done
-
+          python - <<'EOF'
+          import time, socket
+          for i in range(10):
+              try:
+                  with socket.create_connection(("postgres", 5432), timeout=2):
+                      print("Postgres is ready")
+                      break
+              except OSError:
+                  print("Waiting for Postgres...")
+                  time.sleep(3)
+          EOF
       - name: Run Black (format check)
         run: black --check .
 
