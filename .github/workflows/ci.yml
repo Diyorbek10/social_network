@@ -30,6 +30,11 @@ jobs:
       PYTHONUNBUFFERED: 1
 
     steps:
+      - name: Debug environment
+        run: |
+          echo "POSTGRES_HOST=$POSTGRES_HOST"
+          echo "DATABASE_URL=$DATABASE_URL"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
