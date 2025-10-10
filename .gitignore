@@ -15,5 +15,3 @@ celerybeat-schedule
 *.ipynb
 *~
 .venv
-*/migrations
-*/*/migrations
