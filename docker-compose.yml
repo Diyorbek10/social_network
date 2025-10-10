@@ -22,5 +22,36 @@ services:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  celery:
+    build:
+      context: .
+    command: celery -A config worker -l info
+    volumes:
+      - .:/app:cached
+    env_file:
+      - ./.env
+
+  celery-beat:
+    build:
+      context: .
+    command: celery -A config beat -l info
+    volumes:
+      - .:/app:cached
+    env_file:
+      - ./.env
+
+  redis:
+    image: redis
+    restart: always
+    ports:
+      - 6178:6379
+    volumes:
+      - redis_data:/data
+    entrypoint: redis-server --appendonly yes
+
+
+
 volumes:
   pgdata:
+  redis_data:
