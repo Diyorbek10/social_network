@@ -50,8 +50,9 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_HOST: localhost
         run: |
-          python manage.py makemigrations
+          python manage.py makemigrations --noinput
           python manage.py migrate --noinput
+          python manage.py check
 
       - name: Run pytest tests
         env:
